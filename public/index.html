@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs RAG Assistant</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;max-width:680px;margin:2rem auto;padding:0 16px;color:#1a1a1a}
+  form{display:flex;gap:8px} input{flex:1;padding:.6rem;font:inherit} button{padding:.6rem 1rem;font:inherit}
+  .a{margin-top:1.2rem;padding:1rem;border:1px solid #ccc;border-radius:8px} .m{color:#666;font-size:.85rem;margin-top:.5rem}
+</style>
+</head>
+<body>
+<h1>Docs RAG Assistant</h1>
+<form id="f"><input id="q" placeholder="e.g. How much does the Pro plan cost?" required minlength="3"><button>Ask</button></form>
+<div id="out"></div>
+<script>
+const out = document.getElementById('out');
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  out.textContent = 'Thinking...';
+  const r = await fetch('/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: document.getElementById('q').value }) });
+  const d = await r.json();
+  out.replaceChildren();
+  const box = document.createElement('div'); box.className = 'a';
+  const p = document.createElement('div'); p.textContent = d.answer ?? d.error; box.append(p);
+  if (d.sources) { const m = document.createElement('div'); m.className = 'm';
+    m.textContent = 'Sources: ' + (d.sources.map((s) => s.source + ' > ' + s.heading).join('; ') || 'none') + ' | ' + d.latencyMs + ' ms'; box.append(m); }
+  out.append(box);
+});
+</script>
+</body>
+</html>

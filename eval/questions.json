@@ -1,0 +1,14 @@
+[
+  { "q": "How much does the Pro plan cost?", "source": "billing.md", "expect": "$12" },
+  { "q": "Can I get a refund on a monthly subscription?", "source": "billing.md", "expect": "not refundable" },
+  { "q": "What happens after the third failed payment?", "source": "billing.md", "expect": "read-only" },
+  { "q": "Which two-factor authentication methods are supported?", "source": "security.md", "expect": "authenticator" },
+  { "q": "How long are deleted projects kept before permanent deletion?", "source": "security.md", "expect": "14 days" },
+  { "q": "Is SSO available on the Free plan?", "source": "security.md", "expect": "Team plan only" },
+  { "q": "What is the API rate limit?", "source": "getting-started.md", "expect": "100 requests" },
+  { "q": "How many members can a Free workspace have?", "source": "getting-started.md", "expect": "3 members" },
+  { "q": "How fast does Team support reply?", "source": "getting-started.md", "expect": "4 hours" },
+  { "q": "Do you offer an on-premise installation?", "unanswerable": true },
+  { "q": "Who is the CEO of the company?", "unanswerable": true },
+  { "q": "What programming languages does the mobile app use?", "unanswerable": true }
+]

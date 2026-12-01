@@ -1,0 +1,13 @@
+{
+  "name": "docs-rag-assistant",
+  "version": "0.1.0",
+  "description": "Small RAG assistant: answers questions from a docs folder with cited sources, per-request cost/latency logging and an accuracy eval.",
+  "type": "module",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "node --test tests/*.test.js",
+    "eval": "node --env-file-if-exists=.env eval/run.js"
+  },
+  "license": "MIT"
+}
